@@ -1,0 +1,71 @@
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    overflow: hidden;
+    background: #000;
+    height: 100vh;
+    perspective: 2000px;
+    touch-action: manipulation;
+    font-family: 'Montserrat', sans-serif;
+}
+
+#universe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    overflow: visible;
+}
+
+.star {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    background: #FFF;
+    border-radius: 50%;
+    transform-origin: center;
+    transform: translate3d(-50%, -50%, 0);
+    opacity: 0;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.9);
+    will-change: transform, opacity;
+}
+
+.love-message {
+    position: absolute;
+    color: rgba(255, 215, 0, 0.95);
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform-origin: center;
+    transform: translate3d(-50%, -50%, 0);
+    opacity: 0;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+    pointer-events: none;
+    will-change: transform, opacity;
+    letter-spacing: 1px;
+    padding: 5px 0;
+}
+
+@media (min-width: 768px) {
+    .love-message {
+        font-size: 24px;
+    }
+}
+
+#player {
+    display: none;
+}
+
+/* Estilo para el reproductor oculto */
+audio { 
+    position: fixed;
+    opacity: 0;
+    z-index: -100;
+    width: 0;
+    height: 0;
+}
